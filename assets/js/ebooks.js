@@ -1,4 +1,5 @@
 import { applyTheme, getSavedTheme } from "./script.js";
+import { resolveAssetUrl } from "./paths.js";
 
 let ebooks = [];
 let quantidadeExibida = 8;
@@ -15,15 +16,9 @@ const containerCards = document.querySelector('.content');
 const contadorEbooks = document.querySelector('#contador-ebooks');
 const botoesFiltro = document.querySelectorAll('.btn-filtros');
 
-function normalizarCaminhoSubpagina(caminho) {
-    if (!caminho) return '';
-    if (/^https?:\/\//i.test(caminho)) return caminho;
-    return caminho.replace(/^\.\/assets\//, '../assets/');
-}
-
 async function carregarEbooks() {
     try {
-        const resposta = await fetch('../assets/js/data/ebooks.json');
+        const resposta = await fetch(new URL('./data/ebooks.json', import.meta.url));
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
         ebooks = await resposta.json();
 
@@ -101,8 +96,8 @@ function gerarCard(ebook) {
         .toLowerCase()
         .replace(/\s+/g, '-');
 
-    const caminhoImagem = normalizarCaminhoSubpagina(ebook.imagem);
-    const caminhoPdf = normalizarCaminhoSubpagina(ebook.pdf);
+    const caminhoImagem = resolveAssetUrl(ebook.imagem);
+    const caminhoPdf = resolveAssetUrl(ebook.pdf);
 
     return `
         <div class="card bg-senary" data-pdf="${caminhoPdf}">

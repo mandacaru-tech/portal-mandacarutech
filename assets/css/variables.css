@@ -38,3 +38,17 @@
     --shadow: 0 4px 20px rgba(24, 29, 25, 0.06);
     --shadow-hover: 0 12px 28px rgba(82, 122, 25, 0.14);
 }
+
+/* Aplica as cores antes de o módulo principal trocar as classes do tema. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: var(--bg-dark-quaternary);
+    --bg-primary: var(--bg-dark-primary);
+    --bg-secondary: var(--bg-dark-secondary);
+    --bg-tertiary: var(--bg-dark-tertiary);
+    --bg-quaternary: var(--bg-dark-quaternary);
+    --bg-senary: var(--bg-dark-senary);
+    --produto-profundo: #F2F5F2;
+    --cinza-texto: var(--cinza-texto-dark);
+    --cinza-claro: var(--borda-dark);
+}

@@ -106,6 +106,7 @@ export function applyTheme(theme) {
     if (!currentTheme) return;
 
     isDark = validTheme === "dark";
+    document.documentElement.dataset.theme = validTheme;
 
     try {
         localStorage.setItem("theme", validTheme);
