@@ -1,4 +1,5 @@
 import { applyTheme, getSavedTheme } from "./script.js";
+import { resolveAssetUrl } from "./paths.js";
 
 let cursos = [];
 let quantidadeExibida = 8;
@@ -14,15 +15,9 @@ const btnTodos = document.querySelector('#todos');
 const btnLimpar = document.querySelector('#limpar');
 const botoesFiltro = document.querySelectorAll('.btn-filtros');
 
-function normalizarCaminhoSubpagina(caminho) {
-    if (!caminho) return '';
-    if (/^https?:\/\//i.test(caminho)) return caminho;
-    return caminho.replace(/^\.\/assets\//, '../assets/');
-}
-
 async function carregarCursos() {
     try {
-        const resposta = await fetch('../assets/js/data/cursos.json');
+        const resposta = await fetch(new URL('./data/cursos.json', import.meta.url));
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
         cursos = await resposta.json();
 
@@ -101,7 +96,7 @@ function gerarCard(curso) {
     const tagColor = (curso.categoria || '')
         .toLowerCase()
         .replace(/\s+/g, '-');
-    const imagem = normalizarCaminhoSubpagina(curso.imagem);
+    const imagem = resolveAssetUrl(curso.imagem);
 
     return `
         <a href="curso_in.html?curso=${encodeURIComponent(curso.link)}" class="course-card">

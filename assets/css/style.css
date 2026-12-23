@@ -100,6 +100,7 @@ header.bg-primary {
     background-color: rgba(248, 244, 234, 0.88);
 }
 
+:root[data-theme="dark"] header.bg-primary,
 header.bg-dark-primary {
     background-color: rgba(13, 17, 14, 0.88);
     border-bottom-color: var(--borda-dark);
@@ -123,6 +124,11 @@ header > div {
     object-fit: contain;
     display: block;
 }
+
+/* Exibe a logo escura mesmo antes de script.js atualizar o src. */
+:root[data-theme="dark"] #logo { content: url('../imgs/logo-dark.svg'); }
+:root[data-theme="dark"] #logo-footer { content: url('../imgs/somente_nome_escuro.svg'); }
+:root[data-theme="dark"] #logo-ifba { content: url('../imgs/logo-ifba-branca.png'); }
 
 .navigation ul {
     list-style: none;
